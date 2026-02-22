@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dark-bg {
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c, #3a3a3a, #222);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #FFD700, #FF8C00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes textGlow {
+  0% { text-shadow: 0 0 5px #fff; }
+  50% { text-shadow: 0 0 15px #FFD700, 0 0 20px #FF8C00; }
+  100% { text-shadow: 0 0 5px #fff; }
+}
+
+.animate-textGlow {
+  animation: textGlow 2s infinite alternate;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  top: calc(100% * var(--randTop, 0.5));
+  left: calc(100% * var(--randLeft, 0.5));
+  animation: floatParticle calc(3s * var(--randDuration, 1)) infinite alternate;
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) translateX(0); opacity: 0.2; }
+  50% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+}
+
+.animate-bounce {
+  animation: bounce 1.5s infinite alternate;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
